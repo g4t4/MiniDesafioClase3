@@ -1,13 +1,51 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+public class Reserva {
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+    private String producto;
+    private double precio;
+    private int cantidadDisponible;
+
+    public Reserva(String producto, double precio, int cantidadDisponible) {
+        this.producto = producto;
+        this.precio = precio;
+        this.cantidadDisponible = cantidadDisponible;
+    }
+
+    public void mostrarInformacion() {
+        System.out.println("Producto: " + producto);
+        System.out.println("Precio unitario: $" + precio);
+        System.out.println("Cantidad disponible: " + cantidadDisponible);
+    }
+
+    public void reservar(int cantidad) {
+        if (cantidad <= 0) {
+            System.out.println("Error: la cantidad debe ser mayor a 0.");
+            return;
+        }
+        if (cantidad > cantidadDisponible) {
+            System.out.println("Error: no hay stock suficiente. Disponible: " + cantidadDisponible);
+            return;
+        }
+
+        cantidadDisponible -= cantidad;
+        System.out.println("Reserva realizada con éxito: " + cantidad + " unidad(es) de " + producto);
+
+        System.out.println("Stock restante: " + cantidadDisponible);
+    }
+
+    public double calcularTotal(int cantidad) {
+        return precio * cantidad;
+    }
+
+    public double calcularTotal(int cantidad, double porcentajeDescuento) {
+        double totalSinDescuento = calcularTotal(cantidad);
+        double descuento = totalSinDescuento * (porcentajeDescuento / 100);
+        return totalSinDescuento - descuento;
+    }
+    public String getProducto() {
+        return producto;
+    }
+
+    public int getCantidadDisponible() {
+        return cantidadDisponible;
+    }
 }
